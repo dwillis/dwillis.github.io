@@ -1,0 +1,11 @@
+---
+title: "The Closing of Times Open"
+author: "Derek Willis"
+date: "2026-12-07"
+---
+
+It might sound a bit ridiculous now, but I really learned the most about what open source meant while I worked at The New York Times.
+
+It's not like I wasn't familiar with open source software and the communities around it before joining the Times in late 2007. At that point, I had been using open source stalwarts such as Python, MySQL and Django for several years. I occasionally wrote about using [other](https://thescoop.org/archives/2007/07/31/django-ical-vobject/) [pieces](https://thescoop.org/archives/2005/05/18/xpdf-on-the-mac/) of "free" software on this site and I espoused the virtues of open source at journalism conferences. But in terms of actually trying to be a useful member of open source efforts, my commitment was lacking.
+
+That changed when I was at the NYT, and I have the people I had the privilege of working with to thank for that. Specifically, folks like [Jacob Harris](https://jacobharr.is/), an actual software developer who has made a [ton of useful contributions](https://jacobharr.is/projects/open-source.html) to open government, open data and a more open news ecosystem. 

@@ -10,7 +10,78 @@
 <atom:link href="https://www.thescoop.org/blog.xml" rel="self" type="application/rss+xml"/>
 <description>Academic and journalist</description>
 <generator>quarto-1.9.37</generator>
-<lastBuildDate>Wed, 25 Nov 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>The Data Projects I Built in 2026</title>
+  <dc:creator>Derek Willis</dc:creator>
+  <link>https://www.thescoop.org/archives/2026/12/26/the-data-projects-i-built-2026/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>Largely thanks to Claude Code (and some excellent open-weights models), this was the most productive year I’ve ever had in building and refining data collection projects. It’s crucial to say that in almost every case, what models provided was a method of scaling work that I already knew I wanted to do in areas that I have a lot of familiarity in. As I often say to my students: LLMs will not make you an expert, but they will help experts do more things that they know they want to do, and faster. There are still risks, including the very real possibility that I am not, in fact, as much of an expert as I think I am. But in many cases, this was the year that I took long-standing ideas and turned them into reality. Here are many of them.</p>
+<section id="congressional-data" class="level3">
+<h3 class="anchored" data-anchor-id="congressional-data">Congressional Data</h3>
+<p>One of the hardest parts of leaving Congressional Quarterly in 2003 was knowing that I would lose access to the incredible volume of information that organization collected about lawmakers, their staff and their activities. At pretty much every journalism stop since then, I’ve tried to rebuild some of that data, starting with voting records and then proceeding to more information about lawmakers and their activity. With more than 500 members of the House and Senate, a big obstacle to this work is maintenance. Luckily there is <a href="https://github.com/unitedstates/congress-legislators">an ongoing effort to track who is and isn’t a member of Congress</a> (that I contribute to), but for almost everything else it’s usually a labor of love by a single person. The canonical example here is DCinbox, the collection of congressional newsletters <a href="https://dcinboxinsights.substack.com/">maintained by Lindsey Cormack</a>.</p>
+<p>This year I was able to launch and flesh out multiple smaller congressional data collection efforts, some of them building on previous work and others new. They include:</p>
+<ul>
+<li><a href="https://thescoop.org/congress-press/">Congress Press</a>, a collection of press releases by members and committees. It’s powered by <a href="https://github.com/dwillis/python-statement">Statement</a>, a Python scraping library specifically built to pull these messages in. Congress Press now features a searchable database and, most recently, some <a href="https://thescoop.org/congress-press/explore.html">basic NLP analysis of similarity among lawmakers</a>.</li>
+<li><a href="https://thescoop.org/present/">Present</a>, a website showing the last time that a member of the House of Representatives voted.</li>
+<li><a href="https://thescoop.org/yeas-and-nays/">Yeas and Nays</a>, a tool that shows how often lawmakers vote the same way (or disagree). This was one of the first things I did when I joined CQ in 1998, and it never left me how useful this kind of tool can be.</li>
+<li><a href="https://thescoop.org/house-expenditures/index.html">House Expenditures</a>, which parses spending data from U.S. House offices and provides improved CSV files for downloads, along with some basic trend analysis. This is an extension of work begun by the Sunlight Foundation and inherited by ProPublica.</li>
+<li><a href="https://thescoop.org/congress-committees/">Congress Committees</a>, a tracker for committee assignment changes in the U.S. House of Representatives. This has long been a goal of mine, because these changes are not collected in a single place over time. Now they are.</li>
+</ul>
+<p>There are two others that are on the way that aren’t quite finished yet, but they’ve been on my list (and not just mine) for years now. Hopefully they’ll be launched in early 2027.</p>
+</section>
+<section id="election-data" class="level3">
+<h3 class="anchored" data-anchor-id="election-data">Election Data</h3>
+<p>For years I’ve been collecting political fundraising emails in a GMail account, occasionally exporting them for some basic analysis. It didn’t really occur to me how I could host a cheap or free website to explore them or provide them as data until I started playing around with models. From that came <a href="https://thescoop.org/political-emails/">Political Emails</a>, which has gone from a site that only offered downloads to one that uses aggregates to show <a href="https://thescoop.org/political-emails/mention-trend.html">mentions of specific people</a> and <a href="https://thescoop.org/political-emails/subjects.html?c=C00010603&amp;mode=normalized">subject lines</a> employed by various committees.</p>
+<p>I’ve been collecting data on Maryland voting since I started at UMD in 2021, but those files were scattered across the <a href="https://elections.maryland.gov/">Board of Elections website</a>. Trying to make sense of all of them led me to build <a href="https://newsappsumd.github.io/skipjack/">Skipjack</a>, which tracks voter registration, turnout and results patterns. My goal with that is to become a one-stop resource for anyone seeking to understand the Maryland electorate. Two smaller projects, <a href="https://github.com/NewsAppsUMD/mdmaps">mdmaps</a> and <a href="https://github.com/NewsAppsUMD/freestatemoney">freestatemoney</a>, are R packages that offer the ability to create maps using specific Maryland political geographies and to load and parse Maryland campaign finance data.</p>
+<p>Having voter files is a great thing (for me, at least), and Mississippi offers theirs every week for free as long as you sign up. Weekly snapshots presents a storage problem - it’s hard to host a GitHub Pages site with that much data - but it’s a great opportunity to build a command-line tool, which is what I ended up doing with <a href="https://github.com/dwillis/mississippi-voters">msvoters</a>. It provides an easy way to get totals and to filter on specific columns.</p>
+<p>And I haven’t yet written about what these models have meant for OpenElections - that’ll be a whole separate post.</p>
+</section>
+<section id="sports-data" class="level3">
+<h3 class="anchored" data-anchor-id="sports-data">Sports Data</h3>
+<p>A few years ago one of my classes embarked on constructing roster data for women’s college basketball teams. It was an arduous task: we had dozens of Python scrapers with many variations, and even still there were sites that were resistant to our efforts. Even after we collected the data, standardization was a journey, and it took a lot of time. This is exactly the sort of project - where the issues are mostly scale and maintenance - where models can really help.</p>
+<p>Using LLMs has enabled me to expand the <a href="https://github.com/Sports-Roster-Data">Sports Roster Data</a> project this year in several ways. The <a href="https://github.com/Sports-Roster-Data/womens-college-basketball">women’s college basketball roster data</a> was completed by the first week of the season, and it’s the most complete and accurate we’ve produced, and has <a href="https://sports-roster-data.github.io/womens-college-basketball/">its own website</a> for filtering and browsing.</p>
+<p>The improvements in speed and organization have enabled me to expand the project to include <a href="https://github.com/Sports-Roster-Data/field-hockey">collegiate field hockey rosters</a>, which now has data for the past six season and its <a href="https://sports-roster-data.github.io/field-hockey/">own website</a> modeled on the basketball one. <a href="https://github.com/Sports-Roster-Data/lacrosse">Lacrosse</a> (both women’s and men’s) is next, and then soccer and volleyball. The consistent collection at scale makes other things possible, too, including coaching data and player biographies.</p>
+</section>
+<section id="the-lessons" class="level3">
+<h3 class="anchored" data-anchor-id="the-lessons">The Lessons</h3>
+<p>As I said at the top, there’s simply no way that I could have produced or improved these collections this year without the assistance of Large Language Models, and in particular their ability to produce code and basic websites. But there’s another aspect of this work that was necessary, and that’s the domain knowledge in these areas. I’m fairly confident that others could have made many of these sites, with varying degrees of quality and completeness. Having spent years working with congressional, election and sports data, there are things that I know that make it possible for me to work at the relative speed involved here.</p>
+<p>That’s not to say that I can do it with my eyes closed, because I definitely cannot do that and expect good results. But the things that I know from my experience should make me more likely to succeed in doing this at pace and scale. The lessons I’ve taken away from this are these: first, most solid models (Claude Opus, ChatGPT Sol, GLM 5.3) are quite capable of implementing the straightforward ideas I have without much detail or back and forth. And second, things get much better when I resist the temptation to stop there and really think about what I could do differently. The best ideas I’ve had usually come to me (or become recognizable) once I’ve built and launched something. It’s a lot easier to fix or improve things you can see, or that can hint at what’s possible.</p>
+<p>The final lesson is that, in a very real way, I can’t rely on being the only person obsessed enough with these topics. That offers a certain comfort and control, but I have to acknowledge that my “competition” in this area potentially includes everyone. In the past few weeks I learned about <a href="https://secondcongress.com/">Second Congress</a>, which is a much better version of the Congressional Record, one of the projects that’s been on my list, too. That’s a good thing, and ideally would push me to try and contribute to that effort, but the speed and power of these models also makes it possible for people to choose to go it alone. I think we lose out that way. Recently, I got two pull requests for Statement <a href="https://github.com/dwillis/python-statement/pulls?q=is%3Apr+state%3Aclosed+author%3Aabigailhaddad">fixing some lawmakers’ scrapers and adding leadership offices</a>. I would have gotten to the first one at some point, but I hadn’t even thought of the second. Now I don’t have to, and we have more and better data as a result.</p>
+<p>This isn’t even a full list of the data projects I’m working on, which might say more about me than about the use of these models. With very few exceptions, I’m hosting the data and websites on GitHub Pages, which does limit some of the things I’m able to offer - most don’t have actual SQL databases behind them - but provides some real advantages in a time when <a href="https://bsky.app/profile/waldo.net/post/3n5iumaaoes22">public archives are increasingly under heavier strain</a>, both technically and financially. In some real ways I’m a contributor to this problem, but for the most part I don’t engage in constant scraping (there are a few projects where I do, but almost always try to use APIs where available).</p>
+
+
+</section>
+
+ ]]></description>
+  <guid>https://www.thescoop.org/archives/2026/12/26/the-data-projects-i-built-2026/</guid>
+  <pubDate>Sat, 26 Dec 2026 05:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>The Closing of Times Open</title>
+  <dc:creator>Derek Willis</dc:creator>
+  <link>https://www.thescoop.org/archives/2026/12/07/closing-times-open/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<p>It might sound a bit ridiculous now, but I really learned the most about what open source meant while I worked at The New York Times.</p>
+<p>It’s not like I wasn’t familiar with open source software and the communities around it before joining the Times in late 2007. At that point, I had been using open source stalwarts such as Python, MySQL and Django for several years. I occasionally wrote about using <a href="https://thescoop.org/archives/2007/07/31/django-ical-vobject/">other</a> <a href="https://thescoop.org/archives/2005/05/18/xpdf-on-the-mac/">pieces</a> of “free” software on this site and I espoused the virtues of open source at journalism conferences. But in terms of actually trying to be a useful member of open source efforts, my commitment was lacking.</p>
+<p>That changed when I was at the NYT, and I have the people I had the privilege of working with to thank for that. Specifically, folks like <a href="https://jacobharr.is/">Jacob Harris</a>, an actual software developer who has made a <a href="https://jacobharr.is/projects/open-source.html">ton of useful contributions</a> to open government, open data and a more open news ecosystem.</p>
+
+
+
+ ]]></description>
+  <guid>https://www.thescoop.org/archives/2026/12/07/closing-times-open/</guid>
+  <pubDate>Mon, 07 Dec 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Introducing Skipjack</title>
   <dc:creator>Derek Willis</dc:creator>
@@ -1829,194 +1900,6 @@ font-style: inherit;"># Display the result</span></span>
  ]]></description>
   <guid>https://www.thescoop.org/archives/2024/06/20/ai-campaign-finance/</guid>
   <pubDate>Thu, 20 Jun 2024 04:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>Lessons from Teaching a Journalism Class on AI</title>
-  <dc:creator>Derek Willis</dc:creator>
-  <link>https://www.thescoop.org/archives/2024/06/03/lessons-from-teaching-journalism-class-ai/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p>I called it my “running with scissors” class, because after I offered to teach a course on using artificial intelligence for journalism, the thought dawned on me that I had very little idea how to actually design and teach such a class.</p>
-<div class="quarto-figure quarto-figure-left">
-<figure class="figure">
-<p><img src="https://www.thescoop.org/archives/2024/06/03/lessons-from-teaching-journalism-class-ai/scissors.png" class="img-fluid figure-img" width="400"></p>
-<figcaption><em>Running with scissors, a terrible image from DALL-E</em></figcaption>
-</figure>
-</div>
-<p>Here’s what I eventually settled on: give students access to various AI services - ChatGPT, Claude, Gemini and other LLMs - and then ask them to apply them to specific journalism-related tasks. These tasks included some of the most fundamental journalism processes, including:</p>
-<ul>
-<li>coming up with story ideas</li>
-<li>trying to figure out what kinds of people to talk to</li>
-<li>finding key ideas in a document or report</li>
-<li>editing text</li>
-<li>generating headlines or social media copy</li>
-</ul>
-<p>The list of tasks also touched on some jobs that LLMs are pretty good at: extracting structured data from unstructured text, converting one story format to another and describing the elements of an image or video.</p>
-<p>For each task, I gave students a template for documenting their work. For example, one task was uploading a document to an LLM and asking it to summarize it in a way that would be useful for finding a story. We had team and individual exercises, but they used the same basic template, and as the semester went on I asked them to use multiple large language models in their tasks. They needed to describe their process in doing so. Here’s an example of a template:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.thescoop.org/archives/2024/06/03/lessons-from-teaching-journalism-class-ai/summary_doc.png" class="img-fluid figure-img"></p>
-<figcaption><em>Basic template</em></figcaption>
-</figure>
-</div>
-<p>The key part - the part that was worth the most - was asking them to evaluate the results and reflect on how useful this process was. This got them thinking about their expectations versus the reality of generated text and images, so that they could compare the two. Students may not be experts on how AI works, but they are smart enough to judge output compared to expectations and will learn from their processes. Early on, I also had some students do the same task without any computer technology at all - Team Luddite. Here’s one of the evaluations from a task on generating follow-up story ideas from an existing story:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.thescoop.org/archives/2024/06/03/lessons-from-teaching-journalism-class-ai/sample_eval.png" class="img-fluid figure-img"></p>
-<figcaption><em>Sample evaluation</em></figcaption>
-</figure>
-</div>
-<p>These evaluations were key to students gaining an understanding of what LLMs can do (and what they should not be used for). Repeated conversations with LLMs help them to ask better questions, which is kind of the whole point of doing journalism in the first place. Chat interfaces seem “neutral” but the back and forth of the conversation reveals some habits, and knowing those is critical for both asking the right questions and understanding the responses.</p>
-<p>Most of the students started out with either a degree of enthusiasm about the abilities of LLMs or a pretty skeptical take on their usefulness. Many of them assumed that the confidence displayed by LLMs in their responses was justified. They all learned to be less deferential in their prompts, which is what I wanted.</p>
-<p>The journalism implications of some of these tasks were pretty profound. For example, one assignment had students ask LLMs to examine images and describe their details. Without getting all “Columbo” here, looking for telling items in images is a pretty arduous manual task for humans, and not all of us are very good at it. Accurate assistance for tasks like this at scale would make a lot of things possible for newsrooms, especially smaller newsrooms.</p>
-<p>The running with scissors theme was the right one: I repeatedly had to change or add things. One week we used AI to describe the visual elements of videos, noting that doing that meant stripping out any audio. When we met <em>two days later</em>, the tool we used (Google’s Gemini) had changed so that it retained the audio and you could ask questions of it. More than any other class, this one demanded that I keep up because new things are happening all the time, and in particular LLMs are getting new capabilities. When I teach it again next spring, my scissors will likely be a different size (and maybe shape), but there will be a lot of unknowns again.</p>
-<p>The major assignments for this class were two guides based on their evaluations: each student picked an existing news organization and wrote a guide describing three ways that organization might use AI in a responsible manner. The second guide, a group project, is a deep dive on a specific task like editing for style or summarizing PDFs. I’ll share more takeaways from those projects in future posts.</p>
-
-
-
- ]]></description>
-  <guid>https://www.thescoop.org/archives/2024/06/03/lessons-from-teaching-journalism-class-ai/</guid>
-  <pubDate>Mon, 03 Jun 2024 04:00:00 GMT</pubDate>
-</item>
-<item>
-  <title>A Better Way to Process Mississippi Precinct Results</title>
-  <dc:creator>Derek Willis</dc:creator>
-  <link>https://www.thescoop.org/archives/2024/01/27/a-better-way-to-process-mississippi-precinct-results/</link>
-  <description><![CDATA[ 
-
-
-
-
-
-<p>When it comes to turning official precinct election results into data, there are few states like Mississippi.</p>
-<p>The Magnolia State isn’t like New York, where there’s no centralized statewide reporting system for precinct results (not yet, at least). But the 82 counties in Mississippi participate in a frustrating system: they produce a precinct report in the same electronic format, then print out that document, have county election officials sign it and then send it to the Secretary of State in Jackson, where it gets scanned into a PDF and <a href="https://sos.ms.gov/elections/electionresults_aspx/elections_results_2023_countyG.aspx">posted on the SOS site</a>. Here’s what one looks like:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.thescoop.org/archives/2024/01/27/a-better-way-to-process-mississippi-precinct-results/panola_precinct.png" class="img-fluid figure-img"></p>
-<figcaption>Panola results</figcaption>
-</figure>
-</div>
-<p>That means that to turn what obviously are tables into actual data, you need to choose one of two options: data entry or OCR, where software extracts the values. In a better world, the electronic versions get posted somewhere so that OCR isn’t needed, but we don’t live in that world and it’s unlikely we will anytime soon. As part of my work with OpenElections, I’ve mostly relied on data entry, which has its own issues and can cost significant amounts of money. For a state like Mississippi, we’re talking about more than 50,000 rows of data for a statewide general election, which easily will run into four figures (and usually leads to transcription mistakes).</p>
-<p>That leaves OCR. But there’s an additional wrinkle with Mississippi’s results reports, and that’s those vertical headers for the names of the precincts. Some OCR software will struggle to handle those, meaning that often you’ll need to restrict the OCR process to portions of each page. That’s on top of just how difficult OCR can be on documents with unusual marks. For Mississippi, our recent process for turning these documents into data has been some OCR and some data entry, and a lot of time. In most cases, it takes months for OpenElections to post a statewide precinct results file.</p>
-<p>Today, after less than a month of off-and-on work, OpenElections posted <a href="https://github.com/openelections/openelections-data-ms/blob/master/2023/20231107__ms__general__precinct.csv">a statewide precinct results file from the November 2023 general election</a>. It’s the earliest we’ve done this, and this file is the most accurate one we’ve ever produced. Here’s why: we switched to using Amazon Web Service’s <a href="https://docs.aws.amazon.com/textract/latest/dg/what-is.html">Textract</a>, which identifies and extracts text and numbers from document images like PDFs. There are very good OCR software programs out there, but what Textract does very well is identify tables and extract just those, ignoring information that might make it harder to process the document and produce a clean result. The accuracy of its text extraction is remarkable, even compared to popular software like tesseract.</p>
-<p>AWS can be a bit of nightmare to start using - the documentation often appears to be written by people who <em>only</em> use Amazon’s offerings and services like Textract are mostly designed for large-scale bulk processing, which can make demos harder than they need to be. But for the quality of the output, it’s worth the effort. For the Mississippi results, we used Python, and in particular the <a href="https://github.com/aws-samples/amazon-textract-textractor">Textractor library</a> written by the AWS folks. It has a straightforward API and while it assumes that your documents are already located on S3, the cost of having them there is trivial for most jobs.</p>
-<p>Here’s one way to approach the Mississippi precinct results: put the 82 PDF files in an S3 bucket (I mirrored them locally just so I could easily compare the original and results). After installing the Textractor library - I used the PDF option -, use Textract’s TABLES feature to have it perform OCR on each document, isolate the tables and then export each document’s table to an Excel file, with each table on a separate sheet in the file. Here’s what that script might look like:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> os</span>
-<span id="cb1-2"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">from</span> textractor <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> Textractor</span>
-<span id="cb1-3"></span>
-<span id="cb1-4">extractor <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> Textractor(profile_name<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"default"</span>)</span>
-<span id="cb1-5"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">from</span> textractor.data.constants <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> TextractFeatures</span>
-<span id="cb1-6"></span>
-<span id="cb1-7">folder_path <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"path/to/local/folder"</span></span>
-<span id="cb1-8"></span>
-<span id="cb1-9"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> root, dirs, files <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> os.walk(folder_path):</span>
-<span id="cb1-10">    <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> file_name <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> files:</span>
-<span id="cb1-11">        <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">if</span> file_name.endswith(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">".pdf"</span>):</span>
-<span id="cb1-12">            <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">if</span> file_name <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> [<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Panola.pdf'</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Yazoo.pdf'</span>]:</span>
-<span id="cb1-13">                <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(file_name)</span>
-<span id="cb1-14">                document <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> extractor.start_document_analysis(</span>
-<span id="cb1-15">                    file_source<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"s3://S3BUCKET/</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>file_name<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>,</span>
-<span id="cb1-16">                    features<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>[TextractFeatures.TABLES]</span>
-<span id="cb1-17">                )</span>
-<span id="cb1-18">                document.export_tables_to_excel(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>folder_path<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">/</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>file_name<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">.xlsx"</span>)</span></code></pre></div></div>
-</div>
-<p>Check that screenshot of results from Panola County from above. Here’s what they look like in Excel:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.thescoop.org/archives/2024/01/27/a-better-way-to-process-mississippi-precinct-results/panola_excel.png" class="img-fluid figure-img"></p>
-<figcaption>Panola results in Excel</figcaption>
-</figure>
-</div>
-<p>Now, this isn’t perfect. Those vertically-oriented headers with the precinct names aren’t there; Textract, like most OCR software, just doesn’t deal with them, although they also don’t ruin the OCR job, either. The candidate name and party are slapped together, as they are in the original document. But the table of results is pristine. In processing all 82 counties, I found 3 instances where Textract didn’t get the votes right, and those were due to either a stray mark on the original document or because the PDF’s orientation was uneven. Processing all 82 files took less than an hour, and cost less than $50. Let me repeat that: it cost less than $50 to produce high-quality vote totals for every county in the state.</p>
-<p>Textract doesn’t only produce Excel files; you can extract tables as text and work with that data programmatically, too. Since this was the first time I was working with it using the Mississippi files, I wanted to see the results. It worked best for pages where every precinct had a numeric value; for those with “X” - indicating that the contest was not on the ballot in that precinct - Textract sometimes didn’t extract the X but did leave the value blank. But in terms of overall performance I’m sold, and will be using it for similar work going forward.</p>
-
-
-
- ]]></description>
-  <guid>https://www.thescoop.org/archives/2024/01/27/a-better-way-to-process-mississippi-precinct-results/</guid>
-  <pubDate>Sat, 27 Jan 2024 05:00:00 GMT</pubDate>
 </item>
 </channel>
 </rss>
